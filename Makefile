@@ -43,6 +43,7 @@ BBLAYERS ?= \
 	$(CURDIR)/meta-openembedded/meta-webserver \
 	$(CURDIR)/$(METAQT) \
 	$(CURDIR)/meta-oe-alliance/meta-brands/$(BRAND_LAYER) \
+	$(addprefix $(CURDIR)/meta-oe-alliance/meta-brands/,$(BRAND_EXTRA_LAYERS)) \
 
 CONFFILES = \
 	$(TOPDIR)/env.source \
@@ -110,6 +111,10 @@ endif
 # Resolve brand layer: extract meta-BRAND from the machine config path
 BRAND_LAYER := $(shell conf=$$(ls $(METADIR)/*/conf/machine/$(MACHINE).conf 2>/dev/null | head -1); \
 	if [ -n "$$conf" ]; then basename $$(dirname $$(dirname $$(dirname "$$conf"))); fi)
+
+# Brand layers a machine shares its recipes with: "# BRANDLAYERS: meta-..." in its config
+BRAND_EXTRA_LAYERS := $(shell conf=$$(ls $(METADIR)/*/conf/machine/$(MACHINE).conf 2>/dev/null | head -1); \
+	if [ -n "$$conf" ]; then grep "^. BRANDLAYERS:" "$$conf" | cut -d: -f2; fi)
 
 setupmbuild:
 	@conf=$$(ls $(METADIR)/*/conf/machine/$(MACHINE).conf 2>/dev/null | head -1); \
