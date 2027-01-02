@@ -224,7 +224,7 @@ $(TOPDIR)/env.source: $(DEPDIR)/.env.source.$(BITBAKE_ENV_HASH)
 	@echo 'fi' >> $@
 
 $(DISTRO)_CONF_HASH := $(call hash, \
-	'$(DISTRO)_CONF_VERSION = "1"' \
+	'$(DISTRO)_CONF_VERSION = "2"' \
 	'CURDIR = "$(CURDIR)"' \
 	'BB_NUMBER_THREADS = "$(BB_NUMBER_THREADS)"' \
 	'PARALLEL_MAKE = "$(PARALLEL_MAKE)"' \
@@ -239,7 +239,7 @@ $(TOPDIR)/conf/$(DISTRO).conf: $(DEPDIR)/.$(DISTRO).conf.$($(DISTRO)_CONF_HASH)
 	@test -d $(@D) || mkdir -p $(@D)
 	@echo 'DISTRO_TYPE ?= "$(DISTRO_TYPE)"' >> $@
 	@echo 'TMPDIR = "$(TMPDIR)"' >> $@
-	@echo 'BB_GENERATE_MIRROR_TARBALLS = "1"' >> $@
+	@echo 'BB_GENERATE_MIRROR_TARBALLS = True' >> $@
 	@echo 'BBINCLUDELOGS = "yes"' >> $@
 	@echo 'CONF_VERSION = "2"' >> $@
 	@echo 'USER_CLASSES = "buildstats"' >> $@
@@ -290,7 +290,7 @@ $(CURDIR)/site.conf:
 	@echo 'BB_GIT_SHALLOW = "0"' >> $@
 
 BBLAYERS_CONF_HASH := $(call hash, \
-	'BBLAYERS_CONF_VERSION = "5"' \
+	'BBLAYERS_CONF_VERSION = "6"' \
 	'CURDIR = "$(CURDIR)"' \
 	'BBLAYERS = "$(BBLAYERS)"' \
 	)
@@ -298,8 +298,7 @@ BBLAYERS_CONF_HASH := $(call hash, \
 $(TOPDIR)/conf/bblayers.conf: $(DEPDIR)/.bblayers.conf.$(BBLAYERS_CONF_HASH)
 	@echo 'Generating $@'
 	@test -d $(@D) || mkdir -p $(@D)
-	@echo 'LCONF_VERSION = "4"' > $@
-	@echo 'BBFILES = ""' >> $@
+	@echo 'LCONF_VERSION = "8"' > $@
 	@echo 'BBLAYERS = "$(BBLAYERS)"' >> $@
 
 $(CONFDEPS):
